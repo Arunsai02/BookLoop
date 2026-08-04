@@ -1,6 +1,6 @@
 # BookLoop 📚
 
-A community-driven platform where readers buy, sell, rent, or exchange books with one another.
+A community-driven platform where readers buy, sell, or exchange books with one another.
 
 ## Tech Stack
 

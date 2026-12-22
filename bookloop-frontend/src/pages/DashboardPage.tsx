@@ -5,6 +5,7 @@ import { useAuth } from '../features/auth/hooks/useAuth';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import StatCard from '../components/ui/StatCard';
 import { listingsApi } from '../features/listings/services/listings.api';
+import { resolveMediaUrl } from '../lib/media';
 
 interface DashboardStats {
   activeListings: number;
@@ -52,7 +53,7 @@ const DashboardPage = () => {
             {recentListings.map((listing) => (
               <div key={listing._id} className="card flex items-center gap-3 p-3">
                 <img
-                  src={listing.book.coverImageUrl}
+                  src={resolveMediaUrl(listing.book.coverImageUrl) || '/placeholder-book.png'}
                   alt={listing.book.title}
                   className="w-10 h-14 object-cover rounded"
                 />

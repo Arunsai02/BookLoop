@@ -1,16 +1,26 @@
 import { Link } from 'react-router-dom';
-import { Heart, MapPin } from 'lucide-react';
+import { CheckCircle2, Heart, MapPin } from 'lucide-react';
 import { Listing } from '../../features/listings/types';
 import { useToggleWishlist } from '../../features/wishlist/hooks/useToggleWishlist';
+import { resolveMediaUrl } from '../../lib/media';
 
-const typeLabel: Record<string, string> = {
+const typeLabel: Record<Listing['type'], string> = {
   sell: 'Buy',
   exchange: 'Exchange',
+  rent: 'Rent',
 };
 
-const typeColor: Record<string, string> = {
+const typeColor: Record<Listing['type'], string> = {
   sell: 'bg-primary/10 text-primary',
   exchange: 'bg-blue-100 text-blue-700',
+  rent: 'bg-violet-100 text-violet-700',
+};
+
+const availabilityLabel: Record<Listing['status'], string> = {
+  active: 'Available',
+  reserved: 'Reserved',
+  completed: 'Completed',
+  removed: 'Unavailable',
 };
 
 interface BookCardProps {
@@ -23,10 +33,10 @@ const BookCard = ({ listing, isWishlisted = false }: BookCardProps) => {
 
   return (
     <div className="card group overflow-hidden">
-      <Link to={`/books/${listing._id}`} className="block">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-t-card bg-gray-100 dark:bg-neutral-800">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-t-card bg-gray-100 dark:bg-neutral-800">
+        <Link to={`/books/${listing._id}`} className="block h-full">
           <img
-            src={listing.book.coverImageUrl || '/placeholder-book.png'}
+            src={resolveMediaUrl(listing.book.coverImageUrl) || '/placeholder-book.png'}
             alt={listing.book.title}
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -36,37 +46,65 @@ const BookCard = ({ listing, isWishlisted = false }: BookCardProps) => {
           >
             {typeLabel[listing.type]}
           </span>
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              toggle();
-            }}
-            disabled={isPending}
-            aria-label="Toggle wishlist"
-            className="absolute top-2 right-2 p-1.5 rounded-full bg-white/90 dark:bg-black/60 hover:scale-110 transition-transform"
-          >
-            <Heart
-              className={`h-4 w-4 ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-500'}`}
-            />
-          </button>
-        </div>
+        </Link>
+        <button
+          type="button"
+          onClick={() => toggle()}
+          disabled={isPending}
+          aria-label={`${isWishlisted ? 'Remove' : 'Add'} ${listing.book.title} ${isWishlisted ? 'from' : 'to'} wishlist`}
+          aria-pressed={isWishlisted}
+          className="absolute top-2 right-2 rounded-full bg-white/90 p-1.5 transition-transform hover:scale-110 dark:bg-black/60"
+        >
+          <Heart
+            aria-hidden="true"
+            className={`h-4 w-4 ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-500'}`}
+          />
+        </button>
+        <span
+          className={`absolute bottom-2 left-2 flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ${
+            listing.status === 'active'
+              ? 'bg-white/90 text-green-700'
+              : 'bg-white/90 text-gray-600'
+          }`}
+        >
+          <CheckCircle2 aria-hidden="true" className="h-3 w-3" />
+          {availabilityLabel[listing.status]}
+        </span>
+      </div>
 
-        <div className="p-3 space-y-1">
+      <div className="space-y-1.5 p-2.5">
+        <Link to={`/books/${listing._id}`} className="block">
           <h3 className="font-serif font-semibold text-sm truncate">{listing.book.title}</h3>
-          <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{listing.book.author}</p>
+          <p className="truncate text-xs text-gray-500 dark:text-gray-400">{listing.book.author}</p>
+        </Link>
 
-          <div className="flex items-center justify-between pt-1">
-            <span className="font-semibold text-primary">
-              {listing.type === 'sell' && listing.price ? `₹${listing.price}` : ''}
-              {listing.type === 'exchange' ? 'Swap' : ''}
+        <div className="flex min-h-8 items-center justify-between gap-2 pt-1">
+            {listing.type === 'sell' && listing.price !== undefined ? (
+              <span className="font-semibold text-primary">₹{listing.price}</span>
+            ) : listing.type === 'rent' ? (
+              <span className="text-xs font-semibold text-primary">
+                {[
+                  listing.rentalPrice?.perDay !== undefined && `₹${listing.rentalPrice.perDay}/day`,
+                  listing.rentalPrice?.perWeek !== undefined && `₹${listing.rentalPrice.perWeek}/week`,
+                ]
+                  .filter(Boolean)
+                  .join(' · ') || 'Rental terms on details'}
+              </span>
+            ) : (
+              <span className="text-sm font-semibold text-primary">Swap</span>
+            )}
+            <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-neutral-800 dark:text-gray-300">
+              {listing.condition.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join(' ')}
             </span>
-            <span className="text-xs text-gray-400 flex items-center gap-0.5">
-              <MapPin className="h-3 w-3" />
-              {listing.location.city}
-            </span>
-          </div>
         </div>
-      </Link>
+
+        <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+          <MapPin aria-hidden="true" className="h-3 w-3 shrink-0" />
+          <span className="truncate">
+            {[listing.location.city, listing.location.state].filter(Boolean).join(', ') || 'Location unavailable'}
+          </span>
+        </div>
+      </div>
     </div>
   );
 };

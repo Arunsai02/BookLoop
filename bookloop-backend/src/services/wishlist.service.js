@@ -4,12 +4,14 @@ const notificationService = require('./notification.service');
 const ApiError = require('../utils/ApiError');
 
 const getWishlist = async (userId) => {
-  return Wishlist.find({ user: userId })
+  const entries = await Wishlist.find({ user: userId })
     .populate({
       path: 'listing',
+      match: { status: { $ne: 'removed' }, type: { $in: ['sell', 'exchange'] } },
       populate: [{ path: 'book' }, { path: 'owner', select: 'name avatarUrl' }],
     })
     .sort({ createdAt: -1 });
+  return entries.filter((entry) => entry.listing);
 };
 
 const addToWishlist = async (userId, listingId, io = null) => {

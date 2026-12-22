@@ -3,6 +3,7 @@ const controller = require('../controllers/listing.controller');
 const authenticate = require('../middleware/authenticate');
 const authorizeOwner = require('../middleware/authorize');
 const validate = require('../middleware/validate');
+const upload = require('../middleware/upload');
 const Listing = require('../models/Listing.model');
 const { createListingSchema, updateListingSchema } = require('../validators/listing.validator');
 
@@ -13,6 +14,7 @@ router.get('/user/:userId', controller.getListingsByUser);
 router.get('/:id', controller.getListingById);
 router.get('/:id/related', controller.getRelatedListings);
 
+router.post('/cover', authenticate, upload.single('image'), controller.uploadCover);
 router.post('/', authenticate, validate(createListingSchema), controller.createListing);
 
 router.patch(

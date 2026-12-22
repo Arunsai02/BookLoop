@@ -11,7 +11,7 @@ const MessagesPage = () => {
   return (
     <div className="min-h-screen bg-secondary dark:bg-surface-dark flex flex-col">
       <Navbar />
-      <div className="flex-1 max-w-7xl mx-auto w-full px-4 py-6">
+      <main id="main-content" tabIndex={-1} className="flex-1 max-w-7xl mx-auto w-full px-4 py-6">
         <div className="card grid grid-cols-1 md:grid-cols-[320px_1fr] h-[calc(100vh-140px)] overflow-hidden">
           <div className="border-r border-gray-100 dark:border-neutral-800 overflow-y-auto">
             <ConversationList />
@@ -28,7 +28,7 @@ const MessagesPage = () => {
             )}
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

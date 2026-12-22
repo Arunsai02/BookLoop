@@ -8,7 +8,7 @@ const validate = (schema) => (req, res, next) => {
   });
 
   if (!result.success) {
-    const messages = result.error.errors.map((e) => e.message);
+    const messages = result.error.issues.map((e) => e.message);
     return next(new ApiError(400, 'Validation failed', messages));
   }
 

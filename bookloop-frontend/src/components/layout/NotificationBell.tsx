@@ -51,7 +51,15 @@ const NotificationBell = () => {
               {data.notifications.map((n) => (
                 <li key={n._id}>
                   <Link
-                    to={n.relatedListing ? `/books/${n.relatedListing._id}` : '#'}
+                    to={
+                      n.type === 'transaction_update'
+                        ? '/transactions'
+                        : n.type === 'message'
+                          ? '/messages'
+                          : n.relatedListing
+                            ? `/books/${n.relatedListing._id}`
+                            : '/messages'
+                    }
                     onClick={() => !n.isRead && markAsRead(n._id)}
                     className={`block p-3 text-sm hover:bg-gray-50 dark:hover:bg-neutral-800/50 ${
                       !n.isRead ? 'bg-primary/5' : ''

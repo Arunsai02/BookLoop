@@ -23,9 +23,10 @@ export interface Listing {
   _id: string;
   book: Book;
   owner: Owner;
-  type: ListingType;
+  type: ListingType | 'rent';
   condition: Condition;
   price?: number;
+  rentalPrice?: { perDay?: number; perWeek?: number };
   exchangePreference?: string;
   location: { city: string; state: string };
   status: 'active' | 'reserved' | 'completed' | 'removed';

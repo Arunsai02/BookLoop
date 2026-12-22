@@ -20,6 +20,15 @@ export const listingsApi = {
     const { data } = await api.post<ApiEnvelope<{ listing: Listing }>>('/listings', payload);
     return data.data.listing;
   },
+  uploadCover: async (file: File) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    const { data } = await api.post<ApiEnvelope<{ coverImageUrl: string }>>(
+      '/listings/cover',
+      formData
+    );
+    return data.data.coverImageUrl;
+  },
   update: async (id: string, payload: Partial<CreateListingPayload>) => {
     const { data } = await api.patch<ApiEnvelope<{ listing: Listing }>>(`/listings/${id}`, payload);
     return data.data.listing;
@@ -27,8 +36,11 @@ export const listingsApi = {
   remove: async (id: string) => {
     await api.delete(`/listings/${id}`);
   },
-  getByUser: async (userId: string) => {
-    const { data } = await api.get<ApiEnvelope<{ listings: Listing[] }>>(`/listings/user/${userId}`);
+  getByUser: async (userId: string, browsing = false) => {
+    const { data } = await api.get<ApiEnvelope<{ listings: Listing[] }>>(
+      `/listings/user/${userId}`,
+      { params: browsing ? { browsing: true } : undefined }
+    );
     return data.data.listings;
   },
   getRelated: async (id: string) => {

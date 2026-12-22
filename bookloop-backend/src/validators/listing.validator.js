@@ -1,12 +1,20 @@
 const { z } = require('zod');
 
+const coverImageSchema = z.string().refine(
+  (value) =>
+    value === '' ||
+    /^\/uploads\/covers\/[\w-]+\.(?:jpg|png|webp)$/i.test(value) ||
+    /^https?:\/\//i.test(value),
+  'Provide a valid image URL'
+);
+
 const bookSchema = z.object({
   title: z.string().trim().min(1, 'Title is required').max(200),
   author: z.string().trim().min(1, 'Author is required').max(150),
   isbn: z.string().trim().optional().default(''),
   genre: z.string().trim().min(1, 'Genre is required'),
   description: z.string().max(2000).optional().default(''),
-  coverImageUrl: z.string().url().optional().default(''),
+  coverImageUrl: coverImageSchema.optional().default(''),
   images: z.array(z.string().url()).optional().default([]),
 });
 

@@ -1,10 +1,16 @@
 const Notification = require('../models/Notification.model');
 
 const createNotification = async (
-  { recipient, type, message, relatedListing = null },
+  { recipient, type, message, relatedListing = null, relatedTransaction = null },
   io = null
 ) => {
-  const notification = await Notification.create({ recipient, type, message, relatedListing });
+  const notification = await Notification.create({
+    recipient,
+    type,
+    message,
+    relatedListing,
+    relatedTransaction,
+  });
 
   if (io) {
     io.to(`user:${recipient}`).emit('new_notification', notification);
@@ -21,7 +27,8 @@ const getNotifications = async (userId, { page = 1, limit = 20 } = {}) => {
     .populate({
       path: 'relatedListing',
       populate: { path: 'book', select: 'title coverImageUrl' },
-    });
+    })
+    .populate('relatedTransaction', 'status');
 
   const unreadCount = await Notification.countDocuments({ recipient: userId, isRead: false });
 

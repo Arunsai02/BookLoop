@@ -1,6 +1,7 @@
 const Conversation = require('../models/Conversation.model');
 const Message = require('../models/Message.model');
 const ApiError = require('../utils/ApiError');
+const notificationService = require('./notification.service');
 
 const getOrCreateConversation = async (userId, otherUserId, listingId = null) => {
   if (userId === otherUserId) {
@@ -47,7 +48,7 @@ const getMessages = async (conversationId, userId, { page = 1, limit = 30 } = {}
   return messages.reverse();
 };
 
-const sendMessage = async (conversationId, senderId, text) => {
+const sendMessage = async (conversationId, senderId, text, io = null) => {
   const conversation = await Conversation.findById(conversationId);
   if (!conversation) throw new ApiError(404, 'Conversation not found');
   if (!conversation.participants.some((p) => p.toString() === senderId)) {
@@ -63,6 +64,17 @@ const sendMessage = async (conversationId, senderId, text) => {
 
   conversation.lastMessage = { text, sender: senderId, sentAt: new Date() };
   await conversation.save();
+
+  const recipient = conversation.participants.find((participant) => participant.toString() !== senderId);
+  await notificationService.createNotification(
+    {
+      recipient,
+      type: 'message',
+      message: 'You have a new message',
+      relatedListing: conversation.listing,
+    },
+    io
+  );
 
   return Message.findById(message._id).populate('sender', 'name avatarUrl');
 };

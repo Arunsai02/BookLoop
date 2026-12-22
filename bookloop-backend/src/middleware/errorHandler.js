@@ -13,8 +13,17 @@ const errorHandler = (err, req, res, next) => {
   } else if (error.code === 11000) {
     const field = Object.keys(error.keyValue)[0];
     error = new ApiError(409, `${field} already exists`);
+  } else if (error.name === 'MulterError') {
+    error = new ApiError(
+      error.code === 'LIMIT_FILE_SIZE' ? 413 : 400,
+      error.code === 'LIMIT_FILE_SIZE' ? 'Image must be 5 MB or smaller' : 'Invalid image upload'
+    );
   } else if (!(error instanceof ApiError)) {
     error = new ApiError(500, error.message || 'Internal server error');
+  }
+
+  if (config.env !== 'test' && error.statusCode >= 500) {
+    logger.error('Request failed', req.method, req.path, error.statusCode, error.name);
   }
 
   if (config.env === 'development') {

@@ -12,8 +12,8 @@ const FilterSidebar = () => {
 
   return (
     <aside className="w-full lg:w-64 flex-shrink-0 space-y-6">
-      <div>
-        <h4 className="font-medium text-sm mb-2">Listing Type</h4>
+      <fieldset>
+        <legend className="font-medium text-sm mb-2">Listing Type</legend>
         <div className="space-y-1.5">
           {TYPES.map((t) => (
             <label key={t.value} className="flex items-center gap-2 text-sm cursor-pointer">
@@ -28,11 +28,13 @@ const FilterSidebar = () => {
             </label>
           ))}
         </div>
-      </div>
+      </fieldset>
 
       <div>
-        <h4 className="font-medium text-sm mb-2">Genre</h4>
+        <label htmlFor="filter-genre" className="font-medium text-sm mb-2 block">Genre</label>
         <select
+          id="filter-genre"
+          aria-label="Filter by genre"
           value={filters.genre || ''}
           onChange={(e) => updateFilter('genre', e.target.value || undefined)}
           className="w-full text-sm rounded-lg border border-gray-300 px-2 py-1.5 dark:bg-neutral-800 dark:border-neutral-700"
@@ -46,8 +48,8 @@ const FilterSidebar = () => {
         </select>
       </div>
 
-      <div>
-        <h4 className="font-medium text-sm mb-2">Condition</h4>
+      <fieldset>
+        <legend className="font-medium text-sm mb-2">Condition</legend>
         <div className="space-y-1.5">
           {CONDITIONS.map((c) => (
             <label key={c} className="flex items-center gap-2 text-sm cursor-pointer">
@@ -61,14 +63,15 @@ const FilterSidebar = () => {
             </label>
           ))}
         </div>
-      </div>
+      </fieldset>
 
-      <div>
-        <h4 className="font-medium text-sm mb-2">Price Range</h4>
+      <fieldset>
+        <legend className="font-medium text-sm mb-2">Price Range</legend>
         <div className="flex items-center gap-2">
           <input
             type="number"
             placeholder="Min"
+            aria-label="Minimum price"
             value={filters.minPrice ?? ''}
             onChange={(e) => updateFilter('minPrice', e.target.value || undefined)}
             className="w-full text-sm rounded-lg border border-gray-300 px-2 py-1.5 dark:bg-neutral-800 dark:border-neutral-700"
@@ -77,14 +80,15 @@ const FilterSidebar = () => {
           <input
             type="number"
             placeholder="Max"
+            aria-label="Maximum price"
             value={filters.maxPrice ?? ''}
             onChange={(e) => updateFilter('maxPrice', e.target.value || undefined)}
             className="w-full text-sm rounded-lg border border-gray-300 px-2 py-1.5 dark:bg-neutral-800 dark:border-neutral-700"
           />
         </div>
-      </div>
+      </fieldset>
 
-      <button onClick={clearFilters} className="text-sm text-primary hover:underline">
+      <button type="button" onClick={clearFilters} className="text-sm text-primary hover:underline">
         Clear all filters
       </button>
     </aside>

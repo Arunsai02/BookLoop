@@ -4,7 +4,7 @@ const listingSchema = new mongoose.Schema(
   {
     book: { type: mongoose.Schema.Types.ObjectId, ref: 'Book', required: true },
     owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
-    type: { type: String, enum: ['sell', 'exchange'], required: true, index: true },
+    type: { type: String, enum: ['sell', 'exchange', 'rent'], required: true, index: true },
     condition: {
       type: String,
       enum: ['new', 'like-new', 'good', 'fair', 'poor'],
@@ -16,6 +16,10 @@ const listingSchema = new mongoose.Schema(
       required: function () {
         return this.type === 'sell';
       },
+    },
+    rentalPrice: {
+      perDay: { type: Number, min: 0 },
+      perWeek: { type: Number, min: 0 },
     },
     exchangePreference: { type: String, maxlength: 300, default: '' },
     location: {

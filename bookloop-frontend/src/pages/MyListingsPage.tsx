@@ -6,6 +6,7 @@ import { useDeleteListing } from '../features/listings/hooks/useDeleteListing';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import EmptyState from '../components/common/EmptyState';
+import { resolveMediaUrl } from '../lib/media';
 
 const MyListingsPage = () => {
   const { user } = useAuth();
@@ -49,7 +50,7 @@ const MyListingsPage = () => {
           {listings.map((listing) => (
             <div key={listing._id} className="card flex items-center gap-3 p-3">
               <img
-                src={listing.book.coverImageUrl}
+                src={resolveMediaUrl(listing.book.coverImageUrl) || '/placeholder-book.png'}
                 alt={listing.book.title}
                 className="w-12 h-16 object-cover rounded flex-shrink-0"
               />

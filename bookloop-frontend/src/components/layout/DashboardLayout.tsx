@@ -16,7 +16,7 @@ const DashboardLayout = ({ title, children, headerAction }: DashboardLayoutProps
         <div className="hidden lg:block w-56 flex-shrink-0">
           <DashboardSidebar />
         </div>
-        <main className="flex-1 min-w-0">
+        <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-6">
             <h1 className="text-xl font-serif font-semibold">{title}</h1>
             {headerAction}

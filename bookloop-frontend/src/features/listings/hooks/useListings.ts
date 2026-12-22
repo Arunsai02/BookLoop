@@ -1,4 +1,4 @@
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { listingsApi } from '../services/listings.api';
 
 export interface ListingFilters {
@@ -10,19 +10,16 @@ export interface ListingFilters {
   maxPrice?: number;
   city?: string;
   sort?: string;
+  page?: number;
 }
 
 const LIMIT = 12;
 
 export const useListings = (filters: ListingFilters) => {
-  return useInfiniteQuery({
+  return useQuery({
     queryKey: ['listings', filters],
-    queryFn: ({ pageParam = 1 }) =>
-      listingsApi.getAll({ ...filters, page: pageParam, limit: LIMIT }),
-    getNextPageParam: (lastPage) =>
-      lastPage.pagination.page < lastPage.pagination.totalPages
-        ? lastPage.pagination.page + 1
-        : undefined,
-    initialPageParam: 1,
+    queryFn: () => listingsApi.getAll({ ...filters, page: filters.page || 1, limit: LIMIT }),
+    placeholderData: keepPreviousData,
+    meta: { errorHandled: true },
   });
 };

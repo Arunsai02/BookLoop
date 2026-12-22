@@ -12,6 +12,7 @@ const SortDropdown = () => {
 
   return (
     <select
+      aria-label="Sort search results"
       value={filters.sort}
       onChange={(e) => updateFilter('sort', e.target.value)}
       className="text-sm rounded-lg border border-gray-300 px-2 py-1.5 dark:bg-neutral-800 dark:border-neutral-700"

@@ -1,10 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, BookOpen, Heart, MessageCircle, User, Settings } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Heart, MessageCircle, User, Settings, Bookmark, ArrowRightLeft } from 'lucide-react';
 
 const links = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/my-listings', label: 'My Listings', icon: BookOpen },
   { to: '/wishlist', label: 'Wishlist', icon: Heart },
+  { to: '/saved-searches', label: 'Saved Searches', icon: Bookmark },
+  { to: '/transactions', label: 'Transactions', icon: ArrowRightLeft },
   { to: '/messages', label: 'Messages', icon: MessageCircle },
   { to: '/profile', label: 'Profile', icon: User },
   { to: '/settings', label: 'Settings', icon: Settings },

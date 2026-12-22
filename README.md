@@ -1,7 +1,7 @@
 # BookLoop 📚
 
 A community-driven platform where readers buy, sell, or exchange books with one another.
-Use Node.js 20.19+ (or 22.12+) for both packages.
+
 
 ## Tech Stack
 

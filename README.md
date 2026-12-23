@@ -1,8 +1,13 @@
 # BookLoop 📚
 
 A community-driven platform where readers buy, sell, or exchange books with one another.
+
 ## Live Demo
 👉 **[https://book-loop-seven.vercel.app](https://book-loop-seven.vercel.app)**
+
+**Demo account:** `demo@bookloop.test` / `Password123`
+
+> **Deployment:** Frontend on Vercel, backend on Render, database on MongoDB Atlas. The free backend may take ~50s to wake up.
 
 
 ## Tech Stack
@@ -34,6 +39,7 @@ Edit `.env` — you need, at minimum:
 
 Then:
 ```bash
+npm run seed
 npm run dev
 ```
 
@@ -94,3 +100,4 @@ Backend API tests start an isolated HTTP listener and cover health/readiness, up
 - Payment integration (Stripe) for direct book sales
 - Email notifications
 - Admin moderation dashboard
+

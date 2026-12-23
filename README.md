@@ -3,7 +3,7 @@
 A community-driven platform where readers buy, sell, or exchange books with one another.
 
 ## Live Demo
-👉 **[https://book-loop-seven.vercel.app](https://book-loop-seven.vercel.app)**
+👉 <a href="https://book-loop-seven.vercel.app" target="_blank" rel="noopener noreferrer"><strong>https://book-loop-seven.vercel.app</strong></a>
 
 **Demo account:** `demo@bookloop.test` / `Password123`
 
